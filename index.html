@@ -28,9 +28,9 @@ body{display:flex;align-items:center;justify-content:center}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
 .slide.active{opacity:1;visibility:visible;z-index:2}
 .media{position:absolute;inset:0;overflow:hidden}
-.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s}
 .media.has-video video,.media.has-img img{opacity:1}
-.slide.active .media{animation:kenburns 9s ease-out forwards}
+.slide.active .media:not(.has-video){animation:kenburns 9s ease-out forwards}
 @keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
 
 /* fallback art */
@@ -158,13 +158,13 @@ body{display:flex;align-items:center;justify-content:center}
 
   <!-- ============ SLIDES ============ -->
   <!-- Сгенерированные видео положите в папку video/ рядом с этим файлом: scene1.mp4 … scene8.mp4 -->
-  <section class="slide s1" data-video="video/scene1.mp4" data-dur="6">
+  <section class="slide s1" data-video="video/scene1.mp4" data-dur="8">
     <div class="media"><div class="art"><div class="sun"></div><div class="river"></div><div class="river"></div><div class="river"></div></div><video muted playsinline loop preload="auto"></video></div>
     <div class="vignette"></div>
     <div class="caption"><div class="num">I</div><h2 data-i18n="c1"></h2><div class="line"></div></div>
   </section>
 
-  <section class="slide s2" data-video="video/scene2.mp4" data-dur="5">
+  <section class="slide s2" data-video="video/scene2.mp4" data-dur="8">
     <div class="media"><div class="art">
       <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M50 12 L88 82 Q50 96 12 82 Z"/><circle class="draw" cx="45" cy="55" r="5"/><circle class="draw" cx="60" cy="68" r="4"/><circle class="draw" cx="40" cy="74" r="3.5"/><path class="draw" d="M38 8 q4 -6 0 -10 M50 6 q4 -6 0 -10 M62 8 q4 -6 0 -10"/></svg>
     </div><video muted playsinline loop preload="auto"></video></div>
@@ -172,7 +172,7 @@ body{display:flex;align-items:center;justify-content:center}
     <div class="caption"><div class="num">II</div><h2 data-i18n="c2"></h2><div class="line"></div></div>
   </section>
 
-  <section class="slide s3" data-video="video/scene3.mp4" data-dur="5">
+  <section class="slide s3" data-video="video/scene3.mp4" data-dur="8">
     <div class="media"><div class="art">
       <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M8 66 L14 50 Q18 42 28 40 L40 30 Q46 26 56 26 L70 26 Q78 26 84 36 L90 46 Q94 50 94 58 L94 66 Z"/><circle class="draw" cx="28" cy="68" r="8"/><circle class="draw" cx="74" cy="68" r="8"/><path class="draw" d="M42 40 L52 32 L52 42 Z M58 32 L70 32 L76 42 L58 42 Z"/></svg>
     </div><video muted playsinline loop preload="auto"></video></div>
@@ -180,7 +180,7 @@ body{display:flex;align-items:center;justify-content:center}
     <div class="caption"><div class="num">III</div><h2 data-i18n="c3"></h2><div class="line"></div></div>
   </section>
 
-  <section class="slide s4" data-video="video/scene4.mp4" data-dur="6">
+  <section class="slide s4" data-video="video/scene4.mp4" data-dur="8">
     <div class="media"><div class="art">
       <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M50 84 C20 64 8 46 16 30 C24 14 44 16 50 32 C56 16 76 14 84 30 C92 46 80 64 50 84 Z"/></svg>
     </div><video muted playsinline loop preload="auto"></video></div>
@@ -188,7 +188,7 @@ body{display:flex;align-items:center;justify-content:center}
     <div class="caption"><div class="num">IV</div><h2 data-i18n="c4"></h2><div class="line"></div></div>
   </section>
 
-  <section class="slide s5" data-video="video/scene5.mp4" data-dur="6">
+  <section class="slide s5" data-video="video/scene5.mp4" data-dur="8">
     <div class="media"><div class="art">
       <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M14 22 L86 22 L86 78 L14 78 Z"/><path class="draw" d="M24 36 L62 36 M24 46 L54 46"/><path class="draw" d="M66 66 C58 60 56 55 59 51 C62 47 66 49 66 53 C66 49 70 47 73 51 C76 55 74 60 66 66 Z"/></svg>
     </div><video muted playsinline loop preload="auto"></video></div>
@@ -196,7 +196,7 @@ body{display:flex;align-items:center;justify-content:center}
     <div class="caption"><div class="num">V</div><h2 data-i18n="c5"></h2><div class="line"></div></div>
   </section>
 
-  <section class="slide s6" data-video="video/scene6.mp4" data-dur="6">
+  <section class="slide s6" data-video="video/scene6.mp4" data-dur="8">
     <div class="media"><div class="art">
       <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M62 14 A34 34 0 1 0 86 62 A26 26 0 1 1 62 14 Z"/><path class="draw" d="M10 84 Q30 78 50 84 T90 84 M18 92 Q34 88 50 92 T82 92"/></svg>
     </div><video muted playsinline loop preload="auto"></video></div>
@@ -204,7 +204,7 @@ body{display:flex;align-items:center;justify-content:center}
     <div class="caption"><div class="num">VI</div><h2 data-i18n="c6"></h2><div class="line"></div></div>
   </section>
 
-  <section class="slide s7" data-video="video/scene7.mp4" data-dur="7">
+  <section class="slide s7" data-video="video/scene7.mp4" data-dur="8">
     <div class="media"><div class="art">
       <svg class="icon" viewBox="0 0 100 100"><circle class="draw" cx="50" cy="62" r="24"/><path class="draw" d="M38 36 L44 24 L56 24 L62 36 Z M44 24 L50 36 L56 24"/></svg>
     </div><video muted playsinline loop preload="auto"></video></div>
