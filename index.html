@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f08">
+<title>Омар & Айсулу · 16 қаңтар · Тойға шақыру</title>
+<meta property="og:title" content="Омар & Айсулу · Тойымызға шақырамыз!">
+<meta property="og:description" content="16 қаңтар · Қызылорда · Біздің махаббат хикаямыз">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#e9c27a; --gold2:#f7dfa8; --deep:#1a0f08; --cream:#fff6e6;
+  --serif:'Cormorant Garamond',Georgia,serif; --script:'Great Vibes',cursive; --sans:'Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b0604;color:var(--cream);font-family:var(--sans);overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+
+/* 9:16 frame */
+#app{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:var(--deep);user-select:none}
+@media (min-aspect-ratio:9/16){
+  #app{width:calc(100dvh * 9 / 16);height:100dvh;box-shadow:0 0 120px rgba(233,194,122,.15)}
+}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.slide.active{opacity:1;visibility:visible;z-index:2}
+.media{position:absolute;inset:0;overflow:hidden}
+.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.media.has-video video,.media.has-img img{opacity:1}
+.slide.active .media{animation:kenburns 9s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* fallback art */
+.art{position:absolute;inset:0}
+.media.has-video .art,.media.has-img .art{display:none}
+.s1 .art{background:linear-gradient(180deg,#f6b46b 0%,#f3c98b 38%,#d98a4a 55%,#6b3a22 56%,#3b2015 100%)}
+.s2 .art{background:radial-gradient(circle at 70% 30%,#ffb36b 0,transparent 45%),linear-gradient(160deg,#c4581f,#5b2410 70%,#2a1008)}
+.s3 .art{background:radial-gradient(circle at 20% 25%,#ffcf7a55 0,transparent 30%),radial-gradient(circle at 85% 40%,#ff9f4a44 0,transparent 30%),linear-gradient(180deg,#2b1d3a,#4a2a2a 55%,#1c120c)}
+.s4 .art{background:radial-gradient(circle at 50% 45%,#ffd9a8 0,#e48a6a 35%,#5a2430 80%)}
+.s5 .art{background:radial-gradient(circle at 30% 20%,#fff0c9 0,transparent 40%),linear-gradient(170deg,#f2b680,#c26b46 60%,#4a2418)}
+.s6 .art{background:radial-gradient(circle at 50% 110%,#e9c27a33 0,transparent 50%),linear-gradient(180deg,#0b1226,#182444 55%,#0a0c18)}
+.s7 .art{background:radial-gradient(circle at 50% 60%,#ffcf8a66 0,transparent 45%),linear-gradient(180deg,#2a1420,#5a2a2a 60%,#1a0c0c)}
+.s8 .art{background:radial-gradient(circle at 50% 35%,#fff7e8 0,#f1dcb4 35%,#b88a52 75%,#4a3018)}
+.sun{position:absolute;left:50%;top:40%;width:42vmin;height:42vmin;max-width:260px;max-height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff3c4,#ffc36b 55%,transparent 72%);filter:blur(2px);animation:sunrise 9s ease-out forwards}
+@keyframes sunrise{from{top:50%}to{top:42%}}
+.river{position:absolute;left:0;right:0;top:56%;height:3px;background:linear-gradient(90deg,transparent,#ffe2a6,transparent);opacity:.7;animation:shimmer 3s ease-in-out infinite}
+.river:nth-child(3){top:62%;animation-delay:.6s;opacity:.45}.river:nth-child(4){top:70%;animation-delay:1.2s;opacity:.3}
+@keyframes shimmer{50%{transform:scaleX(.6);opacity:.2}}
+.icon{position:absolute;left:50%;top:38%;width:38%;transform:translate(-50%,-50%);opacity:.0;stroke:var(--gold2);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px #e9c27a88)}
+.slide.active .icon{animation:iconIn 2.4s .3s ease forwards}
+@keyframes iconIn{from{opacity:0;transform:translate(-50%,-40%) scale(.9)}to{opacity:.55;transform:translate(-50%,-50%) scale(1)}}
+.icon .draw{stroke-dasharray:600;stroke-dashoffset:600}
+.slide.active .icon .draw{animation:draw 3.5s .4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* overlays */
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 18%,transparent 55%,rgba(10,5,2,.85) 100%)}
+#grain{position:absolute;inset:-50%;z-index:5;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-6%)}60%{transform:translate(-3%,5%)}80%{transform:translate(6%,2%)}100%{transform:translate(0,0)}}
+#bokeh{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen}
+
+/* caption */
+.caption{position:absolute;left:0;right:0;bottom:13%;padding:0 8%;text-align:center;z-index:3}
+.caption .num{font-family:var(--sans);font-size:11px;letter-spacing:.4em;color:var(--gold);opacity:0;margin-bottom:14px}
+.slide.active .caption .num{animation:fadeUp 1s .2s forwards}
+.caption h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(28px,8.5vmin,46px);line-height:1.15;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.caption h2 span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px)}
+.slide.active .caption h2 span{animation:letter .7s forwards}
+@keyframes letter{to{opacity:1;transform:none;filter:none}}
+.caption .line{width:0;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.slide.active .caption .line{animation:line 1.6s 1.2s forwards}
+@keyframes line{to{width:60%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- final slide ---------- */
+.s8 .vignette{background:radial-gradient(ellipse at center,transparent 30%,rgba(30,15,5,.6) 100%),linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,rgba(20,10,4,.88) 70%)}
+.final{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 7% 9%;text-align:center}
+.final > *{opacity:0}
+.slide.active .final > *{animation:fadeUp 1.1s forwards}
+.final .names{font-family:var(--script);font-size:clamp(46px,14vmin,72px);color:var(--gold2);line-height:1;text-shadow:0 0 30px #e9c27a66;animation-delay:.3s!important}
+.final .date{font-family:var(--serif);font-size:clamp(20px,6vmin,28px);letter-spacing:.15em;margin:6px 0 4px;animation-delay:.7s!important}
+.final .invite{font-family:var(--serif);font-style:italic;font-size:clamp(18px,5.4vmin,24px);color:var(--gold);margin-bottom:18px;animation-delay:1s!important}
+.countdown{display:flex;gap:10px;margin-bottom:16px;animation-delay:1.3s!important}
+.countdown div{width:62px;padding:10px 0 8px;border:1px solid #e9c27a55;border-radius:14px;background:rgba(26,15,8,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.countdown b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;color:var(--gold2)}
+.countdown small{font-size:9px;letter-spacing:.15em;text-transform:uppercase;opacity:.75}
+.details{font-size:12px;line-height:1.7;opacity:.9;margin-bottom:18px;animation-delay:1.6s!important}
+.details a{color:var(--gold2)}
+.btns{display:flex;gap:10px;width:100%;animation-delay:1.9s!important}
+.btn{flex:1;padding:15px 10px;border-radius:40px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:linear-gradient(135deg,#f7dfa8,#d9a75a);color:#2a1808;border:none;box-shadow:0 8px 30px #e9c27a55;animation:pulse 2.4s 3s infinite}
+@keyframes pulse{50%{box-shadow:0 8px 40px #e9c27aaa;transform:scale(1.03)}}
+.lang-btn{height:34px;padding:0 12px;border-radius:20px;border:1px solid #e9c27a88;background:rgba(0,0,0,.3);color:var(--gold2);font:600 11px var(--sans);letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(6px)}
+.top-right{display:flex;gap:8px}
+#intro .lang-btn{position:absolute;top:calc(18px + env(safe-area-inset-top));right:16px}
+.replay{margin-top:14px;font-size:11px;letter-spacing:.2em;opacity:.6;background:none;border:none;color:var(--cream);cursor:pointer;animation-delay:2.2s!important}
+
+/* ---------- story UI ---------- */
+.bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:10}
+.bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--gold2)}
+.topbar{position:absolute;top:calc(22px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;z-index:10;font-size:12px}
+.who{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.05em}
+.who .av{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:var(--script);font-size:16px;color:var(--gold2);background:#2a180c}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.icon-btn svg{width:16px;height:16px;fill:currentColor}
+.tap{position:absolute;top:70px;bottom:0;z-index:6;width:35%}
+.tap.l{left:0}.tap.r{right:0;width:65%}
+.s8-active .tap{bottom:62%}
+
+/* ---------- intro ---------- */
+#intro{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10%;
+  background:radial-gradient(circle at 50% 40%,#3a2210 0,#1a0f08 60%,#0b0604);transition:opacity 1.2s,transform 1.2s}
+#intro.hide{opacity:0;transform:scale(1.08);pointer-events:none}
+#intro .ring{width:110px;height:110px;margin-bottom:30px;stroke:var(--gold);fill:none;stroke-width:1.2}
+#intro .ring circle{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.5s .3s ease forwards}
+#intro .ring circle:nth-child(2){animation-delay:.9s}
+#intro h1{font-family:var(--script);font-weight:400;font-size:clamp(48px,15vmin,76px);color:var(--gold2);line-height:1;opacity:0;animation:fadeUp 1.4s 1s forwards}
+#intro p{font-family:var(--serif);font-style:italic;font-size:20px;margin:12px 0 4px;opacity:0;animation:fadeUp 1.4s 1.4s forwards}
+#intro .sub{font-size:11px;letter-spacing:.4em;color:var(--gold);opacity:0;animation:fadeUp 1.4s 1.7s forwards}
+#intro .btn{flex:none;margin-top:44px;padding:16px 38px;opacity:0;animation:fadeUp 1.4s 2.1s forwards,pulse 2.4s 4s infinite}
+#intro .hint{margin-top:16px;font-size:10px;letter-spacing:.2em;opacity:0;animation:fadeUp 1s 2.6s forwards}
+#intro .hint{color:#fff9}
+
+/* ---------- RSVP sheet ---------- */
+#sheet{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .4s;display:flex;align-items:flex-end}
+#sheet.open{opacity:1;pointer-events:auto}
+.panel{width:100%;max-height:88%;overflow:auto;background:linear-gradient(180deg,#2a1a0e,#1a0f08);border-top:1px solid #e9c27a55;border-radius:26px 26px 0 0;padding:14px 24px calc(26px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+#sheet.open .panel{transform:none}
+.grab{width:44px;height:4px;border-radius:4px;background:#ffffff40;margin:0 auto 18px}
+.panel h3{font-family:var(--script);font-weight:400;font-size:40px;color:var(--gold2);text-align:center}
+.panel .lead{text-align:center;font-family:var(--serif);font-style:italic;font-size:17px;opacity:.85;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #e9c27a44;background:#ffffff0d;color:var(--cream);font:15px var(--sans);outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.choice{display:flex;gap:8px}
+.choice label{flex:1;margin:0}
+.choice input{display:none}
+.choice span{display:block;text-align:center;padding:13px 6px;border-radius:14px;border:1px solid #e9c27a44;font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);cursor:pointer;transition:.25s}
+.choice input:checked + span{background:linear-gradient(135deg,#f7dfa8,#d9a75a);color:#2a1808;border-color:transparent;font-weight:600}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:22px;cursor:pointer}
+.stepper output{font-family:var(--serif);font-size:28px;min-width:30px;text-align:center}
+.panel .btn{width:100%;margin-top:8px}
+.thanks{display:none;text-align:center;padding:20px 0}
+.thanks.show{display:block}
+.thanks .big{font-family:var(--script);font-size:46px;color:var(--gold2)}
+.thanks p{font-family:var(--serif);font-size:18px;margin:10px 0 22px}
+.thanks .btn{margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ SLIDES ============ -->
+  <!-- Сгенерированные видео положите в папку video/ рядом с этим файлом: scene1.mp4 … scene8.mp4 -->
+  <section class="slide s1" data-video="video/scene1.mp4" data-dur="6">
+    <div class="media"><div class="art"><div class="sun"></div><div class="river"></div><div class="river"></div><div class="river"></div></div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="caption"><div class="num">I</div><h2 data-i18n="c1"></h2><div class="line"></div></div>
+  </section>
+
+  <section class="slide s2" data-video="video/scene2.mp4" data-dur="5">
+    <div class="media"><div class="art">
+      <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M50 12 L88 82 Q50 96 12 82 Z"/><circle class="draw" cx="45" cy="55" r="5"/><circle class="draw" cx="60" cy="68" r="4"/><circle class="draw" cx="40" cy="74" r="3.5"/><path class="draw" d="M38 8 q4 -6 0 -10 M50 6 q4 -6 0 -10 M62 8 q4 -6 0 -10"/></svg>
+    </div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="caption"><div class="num">II</div><h2 data-i18n="c2"></h2><div class="line"></div></div>
+  </section>
+
+  <section class="slide s3" data-video="video/scene3.mp4" data-dur="5">
+    <div class="media"><div class="art">
+      <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M8 66 L14 50 Q18 42 28 40 L40 30 Q46 26 56 26 L70 26 Q78 26 84 36 L90 46 Q94 50 94 58 L94 66 Z"/><circle class="draw" cx="28" cy="68" r="8"/><circle class="draw" cx="74" cy="68" r="8"/><path class="draw" d="M42 40 L52 32 L52 42 Z M58 32 L70 32 L76 42 L58 42 Z"/></svg>
+    </div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="caption"><div class="num">III</div><h2 data-i18n="c3"></h2><div class="line"></div></div>
+  </section>
+
+  <section class="slide s4" data-video="video/scene4.mp4" data-dur="6">
+    <div class="media"><div class="art">
+      <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M50 84 C20 64 8 46 16 30 C24 14 44 16 50 32 C56 16 76 14 84 30 C92 46 80 64 50 84 Z"/></svg>
+    </div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="caption"><div class="num">IV</div><h2 data-i18n="c4"></h2><div class="line"></div></div>
+  </section>
+
+  <section class="slide s5" data-video="video/scene5.mp4" data-dur="6">
+    <div class="media"><div class="art">
+      <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M14 22 L86 22 L86 78 L14 78 Z"/><path class="draw" d="M24 36 L62 36 M24 46 L54 46"/><path class="draw" d="M66 66 C58 60 56 55 59 51 C62 47 66 49 66 53 C66 49 70 47 73 51 C76 55 74 60 66 66 Z"/></svg>
+    </div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="caption"><div class="num">V</div><h2 data-i18n="c5"></h2><div class="line"></div></div>
+  </section>
+
+  <section class="slide s6" data-video="video/scene6.mp4" data-dur="6">
+    <div class="media"><div class="art">
+      <svg class="icon" viewBox="0 0 100 100"><path class="draw" d="M62 14 A34 34 0 1 0 86 62 A26 26 0 1 1 62 14 Z"/><path class="draw" d="M10 84 Q30 78 50 84 T90 84 M18 92 Q34 88 50 92 T82 92"/></svg>
+    </div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="caption"><div class="num">VI</div><h2 data-i18n="c6"></h2><div class="line"></div></div>
+  </section>
+
+  <section class="slide s7" data-video="video/scene7.mp4" data-dur="7">
+    <div class="media"><div class="art">
+      <svg class="icon" viewBox="0 0 100 100"><circle class="draw" cx="50" cy="62" r="24"/><path class="draw" d="M38 36 L44 24 L56 24 L62 36 Z M44 24 L50 36 L56 24"/></svg>
+    </div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="caption"><div class="num">VII</div><h2 data-i18n="c7"></h2><div class="line"></div></div>
+  </section>
+
+  <section class="slide s8" data-video="video/scene8.mp4" data-dur="0">
+    <div class="media"><div class="art">
+      <svg class="icon" viewBox="0 0 100 100" style="top:28%"><circle class="draw" cx="40" cy="54" r="20"/><circle class="draw" cx="60" cy="54" r="20"/></svg>
+    </div><video muted playsinline loop preload="auto"></video></div>
+    <div class="vignette"></div>
+    <div class="final">
+      <div class="names">Омар &amp; Айсулу</div>
+      <div class="date" data-i18n="date"></div>
+      <div class="invite" data-i18n="invite"></div>
+      <div class="countdown" id="cd">
+        <div><b id="cd-d">00</b><small data-i18n="d"></small></div>
+        <div><b id="cd-h">00</b><small data-i18n="h"></small></div>
+        <div><b id="cd-m">00</b><small data-i18n="m"></small></div>
+        <div><b id="cd-s">00</b><small data-i18n="s"></small></div>
+      </div>
+      <div class="details" id="details"></div>
+      <div class="btns">
+        <button class="btn primary" id="rsvpBtn" data-i18n="rsvp"></button>
+        <a class="btn" id="mapBtn" target="_blank" rel="noopener" data-i18n="map"></a>
+      </div>
+      <button class="replay" id="replay" data-i18n="replay"></button>
+    </div>
+  </section>
+
+  <!-- overlays -->
+  <canvas id="bokeh"></canvas>
+  <div id="grain"></div>
+
+  <!-- story UI -->
+  <div class="bars" id="bars"></div>
+  <div class="topbar">
+    <div class="who"><div class="av">O&amp;A</div>Омар &amp; Айсулу</div>
+    <div class="top-right">
+      <button class="lang-btn" data-lang-toggle>ҚАЗ</button>
+      <button class="icon-btn" id="sound" aria-label="Музыка"><svg viewBox="0 0 24 24" id="soundIco"><path d="M3 9v6h4l5 5V4L7 9H3z"/></svg></button>
+    </div>
+  </div>
+  <div class="tap l" id="tapL"></div>
+  <div class="tap r" id="tapR"></div>
+
+  <!-- intro -->
+  <div id="intro">
+    <svg class="ring" viewBox="0 0 110 110"><circle cx="42" cy="55" r="30"/><circle cx="68" cy="55" r="30"/></svg>
+    <h1>Омар &amp; Айсулу</h1>
+    <button class="lang-btn" data-lang-toggle>ҚАЗ</button>
+    <p data-i18n="story"></p>
+    <div class="sub">LOVE STORY · 16.01</div>
+    <button class="btn primary" id="start" data-i18n="start"></button>
+    <div class="hint" data-i18n="hint"></div>
+  </div>
+
+  <!-- RSVP -->
+  <div id="sheet">
+    <div class="panel">
+      <div class="grab"></div>
+      <form id="form">
+        <h3 data-i18n="wait"></h3>
+        <div class="lead" data-i18n="lead"></div>
+        <div class="field"><label data-i18n="fName"></label><input name="name" required data-i18n-ph="fNamePh"></div>
+        <div class="field"><label data-i18n="fAttend"></label>
+          <div class="choice">
+            <label><input type="radio" name="attend" value="yes" checked><span data-i18n="yes"></span></label>
+            <label><input type="radio" name="attend" value="no"><span data-i18n="no"></span></label>
+          </div>
+        </div>
+        <div class="field" id="guestsField"><label data-i18n="guests"></label>
+          <div class="stepper"><button type="button" id="minus">−</button><output id="guests">1</output><button type="button" id="plus">+</button></div>
+        </div>
+        <div class="field"><label data-i18n="wish"></label><textarea name="wish" rows="2" data-i18n-ph="wishPh"></textarea></div>
+        <button class="btn primary" type="submit" data-i18n="send"></button>
+      </form>
+      <div class="thanks" id="thanks">
+        <div class="big" data-i18n="thanks"></div>
+        <p id="thanksText"></p>
+        <a class="btn primary" id="waBtn" target="_blank" rel="noopener" data-i18n="wa"></a>
+        <a class="btn" id="calBtn" target="_blank" rel="noopener" data-i18n="cal"></a>
+      </div>
+    </div>
+  </div>
+
+  <audio id="music" src="music.mp3" loop preload="auto"></audio>
+</div>
+
+<script>
+/* ================== НАСТРОЙКИ — ОТРЕДАКТИРУЙТЕ ================== */
+const CONFIG = {
+  date: '2027-01-16T17:00:00+05:00',          // дата и время Беташар (Кызылорда, UTC+5)
+  time:    { ru: 'Беташар: <b>17:00</b> · Свадьба: <b>18:00</b>', kk: 'Беташар: <b>17:00</b> · Той: <b>18:00</b>' },
+  defaultLang: 'kk',                            // язык по умолчанию: 'kk' или 'ru'
+  venue:   { ru: 'Ресторан «Шаңырақ»',          kk: '«Шаңырақ» мейрамханасы' },
+  address: { ru: 'г. Кызылорда, ул. Алихана Бокейхана, 41е', kk: 'Қызылорда қ., Ә. Бөкейхан көш., 41е' },
+  hosts:   { ru: 'С любовью, Омар & Айсулу',    kk: 'Құрметпен, Омар & Айсулу' },
+  mapUrl:  'https://2gis.kz/kyzylorda/search/%D0%A8%D0%B0%D2%A3%D1%8B%D1%80%D0%B0%D2%9B%20%D0%91%D3%A9%D0%BA%D0%B5%D0%B9%D1%85%D0%B0%D0%BD%2041%D0%B5',
+  whatsapp: '77077059703'                       // +7 707-705-97-03
+};
+
+const I18N = {
+  ru: {
+    c1:'Эта история началась в Кызылорде...', c2:'Айсулу — менеджер', c3:'Омар — курьер', c4:'Первый взгляд...',
+    c5:'Каждый заказ — новая встреча', c6:'Вечера после смены', c7:'Она сказала «да» 💍',
+    date:'16 · ЯНВАРЯ · 2027', invite:'Приглашаем на нашу свадьбу!', d:'дней', h:'часов', m:'минут', s:'секунд',
+    rsvp:'Подтвердить участие', map:'Карта', replay:'↺ СМОТРЕТЬ СНОВА', story:'Наша история любви', start:'Открыть ▶',
+    hint:'ВКЛЮЧИТЕ ЗВУК 🔊', wait:'Ждём вас', lead:'Пожалуйста, подтвердите своё участие', fName:'Ваше имя',
+    fNamePh:'Например: Аскар Нурланович', fAttend:'Вы придёте?', yes:'Да, приду 🤍', no:'Не смогу прийти',
+    guests:'Количество гостей', wish:'Ваши пожелания', wishPh:'Пожелание молодожёнам...', send:'Отправить',
+    thanks:'Спасибо!', wa:'Отправить в WhatsApp', cal:'Добавить в календарь', toggle:'ҚАЗ', at:'в',
+    calTitle:'Свадьба Омара и Айсулу',
+    thanksYes:n=>`${n}, ждём вас 16 января!`, thanksNo:n=>`${n}, спасибо за ваши пожелания!`,
+    msg:(n,yes,g,w)=>`Здравствуйте! Я, ${n}, `+(yes?`приду на свадьбу Омара и Айсулу 🤍 Количество гостей: ${g}.`:`к сожалению, не смогу прийти на свадьбу.`)+(w?`\nМоё пожелание: ${w}`:'')
+  },
+  kk: {
+    c1:'Бұл оқиға Қызылордада басталды...', c2:'Айсулу — менеджер', c3:'Омар — курьер', c4:'Алғашқы көзқарас...',
+    c5:'Әр тапсырыс — жаңа кездесу', c6:'Ауысымнан кейінгі кештер', c7:'Ол «иә» деді 💍',
+    date:'16 · ҚАҢТАР · 2027', invite:'Тойымызға шақырамыз!', d:'күн', h:'сағат', m:'минут', s:'секунд',
+    rsvp:'Қатысуды растау', map:'2GIS Карта', replay:'↺ ҚАЙТА КӨРУ', story:'Біздің махаббат хикаямыз', start:'Ашу ▶',
+    hint:'ДЫБЫСТЫ ҚОСЫҢЫЗ 🔊', wait:'Сізді күтеміз', lead:'Қатысуыңызды растауыңызды сұраймыз', fName:'Аты-жөніңіз',
+    fNamePh:'Мысалы: Асқар Нұрланұлы', fAttend:'Барасыз ба?', yes:'Иә, барамын 🤍', no:'Бара алмаймын',
+    guests:'Қонақ саны', wish:'Тілектеріңіз', wishPh:'Жас жұбайларға тілек...', send:'Жіберу',
+    thanks:'Рахмет!', wa:'WhatsApp арқылы жіберу', cal:'Күнтізбеге қосу', toggle:'РУС', at:'',
+    calTitle:'Омар & Айсулу тойы',
+    thanksYes:n=>`${n}, сізді 16 қаңтарда «Шаңырақ» мейрамханасында күтеміз!`, thanksNo:n=>`${n}, тілегіңізге рахмет!`,
+    msg:(n,yes,g,w)=>`Сәлеметсіз бе! Мен, ${n}, `+(yes?`Омар мен Айсулудың тойына барамын 🤍 Қонақ саны: ${g}.`:`өкінішке қарай тойға бара алмаймын.`) + (w?`\nТілегім: ${w}`:'')
+  }
+};
+let lang = localStorage.getItem('lang_omar_aisulu') || CONFIG.defaultLang;
+const T = () => I18N[lang];
+/* ================================================================ */
+
+const slides = [...document.querySelectorAll('.slide')];
+const app = document.getElementById('app');
+const bars = document.getElementById('bars');
+const music = document.getElementById('music');
+let idx = 0, t0 = 0, elapsed = 0, paused = true, raf;
+
+/* apply language */
+function applyLang() {
+  const t = T();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { if (!el.matches('.caption h2')) el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t[el.dataset.i18nPh]);
+  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.textContent = t.toggle);
+  document.querySelectorAll('.caption h2').forEach(h => splitCaption(h, t[h.dataset.i18n]));
+  document.getElementById('details').innerHTML =
+    `${CONFIG.time[lang]}<br>${CONFIG.venue[lang]}<br>${CONFIG.address[lang]}<br><span style="opacity:.7">${CONFIG.hosts[lang]}</span>`;
+}
+document.querySelectorAll('[data-lang-toggle]').forEach(b => b.onclick = e => {
+  e.stopPropagation();
+  lang = lang === 'ru' ? 'kk' : 'ru';
+  localStorage.setItem('lang_omar_aisulu', lang);
+  applyLang();
+});
+
+/* split captions into letters */
+function splitCaption(h, text) {
+  const words = text.split(' ');
+  let i = 0;
+  h.innerHTML = words.map(w => '<span style="display:inline-block;opacity:1;transform:none;filter:none;animation:none">' +
+    [...w].map(ch => `<span style="animation-delay:${0.4 + (i++) * 0.045}s">${ch}</span>`).join('') + '</span>').join(' ');
+}
+applyLang();
+
+/* load videos if present, otherwise keep animated fallback art */
+slides.forEach(s => {
+  const media = s.querySelector('.media'), v = media.querySelector('video');
+  v.addEventListener('loadeddata', () => media.classList.add('has-video'));
+  v.addEventListener('error', () => {});
+  v.src = s.dataset.video;
+});
+
+/* progress bars */
+slides.forEach(() => bars.appendChild(document.createElement('i')));
+const barEls = [...bars.children];
+
+function show(n) {
+  idx = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => {
+    const on = i === idx;
+    // restart CSS animations
+    if (on) { s.classList.remove('active'); void s.offsetWidth; }
+    s.classList.toggle('active', on);
+    const v = s.querySelector('video');
+    if (on) { try { v.currentTime = 0; v.play().catch(()=>{}); } catch(e){} } else v.pause();
+    barEls[i].style.setProperty('--p', i < idx ? '100%' : '0%');
+  });
+  app.classList.toggle('s8-active', idx === slides.length - 1);
+  elapsed = 0; t0 = performance.now();
+}
+
+function tick(now) {
+  if (!paused) {
+    const dur = +slides[idx].dataset.dur * 1000;
+    const p = dur ? Math.min(1, (elapsed + now - t0) / dur) : 1;
+    barEls[idx].style.setProperty('--p', (p * 100) + '%');
+    if (dur && p >= 1) show(idx + 1);
+  }
+  raf = requestAnimationFrame(tick);
+}
+
+function pause() { if (!paused) { elapsed += performance.now() - t0; paused = true; } }
+function resume() { if (paused) { t0 = performance.now(); paused = false; } }
+
+/* tap / hold */
+let holdT, held = false;
+['tapL', 'tapR'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('pointerdown', () => { held = false; holdT = setTimeout(() => { held = true; pause(); }, 250); });
+  el.addEventListener('pointerup', () => {
+    clearTimeout(holdT);
+    if (held) { resume(); return; }
+    show(id === 'tapL' ? idx - 1 : idx + 1);
+  });
+  el.addEventListener('pointerleave', () => { clearTimeout(holdT); if (held) { held = false; resume(); } });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') show(idx + 1);
+  if (e.key === 'ArrowLeft') show(idx - 1);
+});
+
+/* intro */
+document.getElementById('start').onclick = () => {
+  document.getElementById('intro').classList.add('hide');
+  music.volume = 0; music.play().then(fadeIn).catch(() => {});
+  show(0); paused = false; t0 = performance.now();
+};
+function fadeIn() { let v = 0; const i = setInterval(() => { v += .05; music.volume = Math.min(.8, v); if (v >= .8) clearInterval(i); }, 120); }
+const soundIco = document.getElementById('soundIco');
+document.getElementById('sound').onclick = () => {
+  if (music.paused) { music.play().catch(()=>{}); soundIco.innerHTML = '<path d="M3 9v6h4l5 5V4L7 9H3z"/>'; }
+  else { music.pause(); soundIco.innerHTML = '<path d="M3 9v6h4l5 5V4L7 9H3z M16 9l5 6 M21 9l-5 6" stroke="currentColor" stroke-width="2"/>'; }
+};
+document.getElementById('replay').onclick = () => show(0);
+requestAnimationFrame(tick);
+
+/* countdown */
+const target = new Date(CONFIG.date).getTime();
+const pad = n => String(n).padStart(2, '0');
+function countdown() {
+  let d = Math.max(0, target - Date.now()) / 1000;
+  document.getElementById('cd-d').textContent = pad(Math.floor(d / 86400));
+  document.getElementById('cd-h').textContent = pad(Math.floor(d % 86400 / 3600));
+  document.getElementById('cd-m').textContent = pad(Math.floor(d % 3600 / 60));
+  document.getElementById('cd-s').textContent = pad(Math.floor(d % 60));
+}
+countdown(); setInterval(countdown, 1000);
+
+/* map */
+document.getElementById('mapBtn').href = CONFIG.mapUrl;
+
+/* bokeh particles */
+const cv = document.getElementById('bokeh'), cx = cv.getContext('2d');
+let W, H, parts = [];
+function size() { W = cv.width = app.clientWidth * devicePixelRatio; H = cv.height = app.clientHeight * devicePixelRatio; }
+size(); addEventListener('resize', size);
+for (let i = 0; i < 34; i++) parts.push({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 14, s: .0002 + Math.random() * .0007, a: Math.random() * Math.PI * 2, o: .08 + Math.random() * .25 });
+(function draw() {
+  cx.clearRect(0, 0, W, H);
+  parts.forEach(p => {
+    p.y -= p.s; p.a += .01; if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); }
+    const x = (p.x + Math.sin(p.a) * .01) * W, y = p.y * H, r = p.r * devicePixelRatio;
+    const g = cx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(255,220,150,${p.o})`); g.addColorStop(1, 'rgba(255,200,120,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill();
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* RSVP */
+const sheet = document.getElementById('sheet'), form = document.getElementById('form');
+let guests = 1;
+const gOut = document.getElementById('guests');
+document.getElementById('rsvpBtn').onclick = () => sheet.classList.add('open');
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('open'); });
+document.getElementById('plus').onclick = () => gOut.textContent = guests = Math.min(10, guests + 1);
+document.getElementById('minus').onclick = () => gOut.textContent = guests = Math.max(1, guests - 1);
+form.attend.forEach(r => r.onchange = () => document.getElementById('guestsField').style.display = form.attend.value === 'yes' ? '' : 'none');
+
+form.onsubmit = e => {
+  e.preventDefault();
+  const yes = form.attend.value === 'yes';
+  const data = { name: form.name.value.trim(), attend: yes, guests: yes ? guests : 0, wish: form.wish.value.trim(), at: new Date().toISOString() };
+  localStorage.setItem('rsvp_omar_aisulu', JSON.stringify(data));
+  const t = T();
+  const msg = t.msg(data.name, yes, data.guests, data.wish);
+  document.getElementById('waBtn').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('thanksText').textContent = yes ? t.thanksYes(data.name) : t.thanksNo(data.name);
+  const s = new Date(target), e2 = new Date(target + 5 * 3600e3), f = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  document.getElementById('calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    `&text=${encodeURIComponent(t.calTitle)}&dates=${f(s)}/${f(e2)}&location=${encodeURIComponent(CONFIG.venue[lang] + ', ' + CONFIG.address[lang])}`;
+  form.style.display = 'none';
+  document.getElementById('thanks').classList.add('show');
+};
+</script>
+</body>
+</html>
